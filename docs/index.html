@@ -1,31 +1,102 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FlyRank Search Intelligence — Lane 2</title>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prioritizing Pages for Search-Performance Review | FlyRank Capstone</title>
+<meta name="description" content="A leakage-aware, client-grouped ranking study of search-performance review opportunities using the FlyRank ML Internship dataset.">
 <style>
-body{font:16px/1.7 system-ui,sans-serif;max-width:900px;margin:40px auto;padding:24px;color:#1c2938;background:#f7f8fa}
-main{background:#fff;padding:36px;border:1px solid #dce2e8;border-radius:12px}
-h1,h2{line-height:1.2}h1{font-size:2.5rem}h2{margin-top:2rem;border-bottom:1px solid #dce2e8;padding-bottom:8px}
-.muted{color:#586779}.pending{background:#fff4dc;border:1px solid #edd39c;padding:14px;border-radius:8px}
-a{color:#2457a7}li{margin:8px 0}code{background:#eef1f5;padding:2px 5px;border-radius:4px}
-</style></head><body><main>
-<p class="muted">FLYRANK ML INTERNSHIP · SEARCH INTELLIGENCE · LANE 2</p>
-<h1>Prioritizing pages for search-performance review</h1>
-<p class="muted">A reproducible, leakage-aware ranking study using first-half search signals and a short-window impressions-decline proxy.</p>
-<div class="pending"><strong>Awaiting verified results.</strong> Run the Capstone notebook with authorized FlyRank dataset access. The notebook generates the aggregate metrics, figures and final paper from the executed data. No metrics are fabricated or hard-coded here.</div>
-<h2>Research question</h2>
-<p>Can first-half Google Search Console impressions, clicks, average position, CTR and observation coverage rank page-client pairs for human review of a subsequent short-window impressions-decline proxy?</p>
-<h2>Data and time boundary</h2>
-<p>Dataset: <code>FlyRank/internship-warehouse</code>, table <code>fact_content_daily_performance</code>, March 2026 partition. Features use 1–15 March; the proxy label uses 16–31 March. Eligible rows require GSC observations in both windows.</p>
-<h2>Method</h2>
-<p>A transparent position-band CTR rule is compared with class-weighted Logistic Regression. The primary evaluation is a client-grouped holdout. IDs are grouping keys only, never model features. Future-window fields and the proxy label are excluded from the feature matrix.</p>
-<h2>Results</h2>
-<p>Metrics, cohort summaries and charts will be inserted after the Capstone notebook executes successfully and its aggregate-only outputs are committed.</p>
-<h2>Limitations</h2>
-<ul><li>The target is a retrospective short-window proxy, not a durable decline or refresh outcome.</li><li>The cohort is selected by GSC availability in both halves of one month.</li><li>A grouped holdout is not an out-of-month temporal holdout.</li><li>Predictive association does not prove a content refresh causes recovery or establish Google's ranking algorithm.</li></ul>
-<h2>Action playbook</h2>
-<p>Scores are intended to prioritize human review only. Editors must check query intent, content quality, SERP context, seasonality, measurement coverage and business relevance before taking action.</p>
-<h2>Reproducibility</h2>
-<p><a href="https://github.com/Mathilesh-E/flyrank-ml-internship/tree/main">Project repository</a> · <a href="https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/main/work/notebooks/capstone.ipynb">Open Capstone in Colab</a>.</p>
-<h2>Acknowledgments and data credit</h2>
-<p>Built on the <a href="https://flyrank.ai">FlyRank ML Internship dataset</a>.</p>
+:root{--ink:#172235;--muted:#5b6879;--line:#dce3eb;--blue:#315f9d;--pale:#f3f6fa;--green:#24734e}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:var(--ink);font:16px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1020px;margin:38px auto;padding:48px 58px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 36px #15253b0b}
+.kicker{font-size:.78rem;letter-spacing:.12em;font-weight:700;color:var(--blue)}h1{font-size:clamp(2.2rem,5vw,3.65rem);line-height:1.08;letter-spacing:-.04em;margin:.45em 0}h2{font-size:1.55rem;line-height:1.25;margin:2.2em 0 .6em;padding-bottom:.45em;border-bottom:1px solid var(--line)}h3{font-size:1.08rem;margin:1.5em 0 .4em}.sub{font-size:1.17rem;color:var(--muted);max-width:780px}.meta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 34px}.pill{background:var(--pale);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.84rem;color:#425168}
+.callout{background:#f4f8fc;border-left:4px solid var(--blue);padding:16px 20px;margin:22px 0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.metric{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}.metric strong{display:block;font-size:1.8rem;line-height:1.2}.metric span{font-size:.83rem;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}th{background:var(--pale);font-size:.9rem}td.num{text-align:right;font-variant-numeric:tabular-nums}.winner{color:var(--green);font-weight:700}figure{margin:24px 0;padding:16px;border:1px solid var(--line);border-radius:12px}figure img{display:block;width:100%;height:auto}figcaption{font-size:.86rem;color:var(--muted);margin-top:8px}li{margin:8px 0}a{color:var(--blue);text-underline-offset:3px}.small{font-size:.9rem;color:var(--muted)}.step{padding:14px 16px;border:1px solid var(--line);border-radius:10px;margin:10px 0}.step strong{display:block}.footer{border-top:1px solid var(--line);margin-top:42px;padding-top:18px;color:var(--muted);font-size:.88rem}
+@media(max-width:700px){main{margin:0;padding:28px 20px;border:0;border-radius:0}.metrics{grid-template-columns:repeat(2,1fr)}h1{font-size:2.35rem}}
+</style>
+</head>
+<body><main>
+<p class="kicker">FLYRANK ML INTERNSHIP · MACHINE LEARNING CAPSTONE · LANE 2</p>
+<h1>Prioritizing Pages for Search-Performance Review</h1>
+<p class="sub">A leakage-aware ranking study using early-month search signals to prioritize human review of page-level visibility changes.</p>
+<div class="meta"><span class="pill">Refresh / Content Opportunity Scoring</span><span class="pill">March 2026 release</span><span class="pill">Five-fold client-grouped validation</span></div>
+
+<h2>Abstract</h2>
+<p>This study asks whether first-half search-performance signals can rank page-client pairs for human review of a subsequent short-window impressions-decline proxy. It aggregates the March 2026 FlyRank internship warehouse, using features from 1–15 March and defining the proxy outcome from 16–31 March. A transparent position-band CTR opportunity rule is compared with class-weighted Logistic Regression using five-fold client-grouped out-of-fold validation across 43 client groups. The rule achieves 58.0% Precision@50 compared with 50.0% for Logistic Regression, while Logistic Regression achieves higher average precision (0.381 versus 0.320) and ROC-AUC (0.617 versus 0.508). The rule is therefore retained as the conservative top-50 review ranker, and all findings are framed as retrospective decision support rather than proof of future decline, causal refresh impact, or Google's ranking algorithm.</p>
+
+<div class="metrics">
+<div class="metric"><strong>141,467</strong><span>Eligible page-client pairs</span></div>
+<div class="metric"><strong>43</strong><span>Client groups</span></div>
+<div class="metric"><strong>30.02%</strong><span>Proxy-positive prevalence</span></div>
+<div class="metric"><strong>0</strong><span>Client overlap across folds</span></div>
+</div>
+
+<h2>1. Introduction and problem statement</h2>
+<p>Search teams cannot manually inspect every page after every reporting period. The operational decision studied here is how to prioritize a manageable review queue using information available at the start of the period. The work follows the <strong>Refresh / Content Opportunity Scoring</strong> lane: it ranks page-client pairs for editorial investigation and assigns a reason for review. It does not automatically recommend rewriting, merging, pruning, or refreshing a page.</p>
+<p><strong>Research question:</strong> Can first-half impressions, clicks, average position, CTR and observation coverage rank page-client pairs associated with a subsequent short-window decline in daily-average impressions?</p>
+
+<h2>2. Data</h2>
+<ul>
+<li><strong>Source:</strong> FlyRank ML Internship warehouse release, hosted on Hugging Face.</li>
+<li><strong>Table:</strong> <code>fact_content_daily_performance</code>.</li>
+<li><strong>Partition and date window:</strong> March 2026; features cover 1–15 March and the proxy outcome covers 16–31 March.</li>
+<li><strong>Analysis unit:</strong> pseudonymized client-content pair; 141,467 eligible pairs across 43 client groups.</li>
+<li><strong>Eligibility:</strong> GSC availability in both halves of the month, with at least one observed day in each half.</li>
+<li><strong>Excluded from features:</strong> second-half impressions and coverage, proxy label, identifiers, trend fields, health scores and other post-boundary or derived fields.</li>
+</ul>
+<p>The cohort is availability-selected: a pair must have observations in both windows. This improves comparability of the daily averages but limits generalization to pairs without complete observation coverage.</p>
+
+<h2>3. Methodology</h2>
+<h3>Label and decision boundary</h3>
+<p>The retrospective proxy is positive when second-half daily-average impressions are below 80% of first-half daily-average impressions. The first-half boundary is the simulated decision time. The proxy is a short-window operational definition, not a durable business outcome or a verified content-refresh opportunity.</p>
+<h3>Features</h3>
+<p>The feature matrix contains exactly five first-half variables: impressions, clicks, average position, CTR and observed days. Impressions and clicks are log-transformed; missing values are median-imputed inside the model pipeline, and numeric features are standardized. Client and content identifiers are used only for grouping and queue traceability, never as model features.</p>
+<h3>Baseline and model</h3>
+<p>The transparent rule estimates an impressions-weighted CTR reference from training rows within average-position bands. It prioritizes higher-visibility pairs in positions 4–20 whose observed CTR falls below the relevant reference. The model is class-weighted Logistic Regression with median imputation and standard scaling. Both approaches are scored on the same out-of-fold rows.</p>
+<h3>Validation and leakage checks</h3>
+<p>Primary evaluation uses five-fold GroupKFold out-of-fold predictions. Every client group is held out together in one fold; the model and position-band reference are fitted only on that fold's training clients. The recorded client overlap is zero. Explicit feature exclusions prevent second-half outcomes, proxy labels, identifiers and post-boundary trend fields from entering the feature matrix. The random reference for Precision@50 is the overall proxy prevalence (30.02%).</p>
+
+<h2>4. Results</h2>
+<p>The two rankers show a trade-off: the transparent rule is stronger at the top-50 cutoff, while Logistic Regression separates positive cases better across the full ranked cohort according to average precision and ROC-AUC.</p>
+<table>
+<thead><tr><th>Evaluation metric</th><th>Random reference</th><th>CTR opportunity rule</th><th>Logistic Regression</th></tr></thead>
+<tbody>
+<tr><td>Precision@50</td><td class="num">30.02%</td><td class="num winner">58.00%</td><td class="num">50.00%</td></tr>
+<tr><td>Average precision</td><td class="num">0.300</td><td class="num">0.320</td><td class="num winner">0.381</td></tr>
+<tr><td>ROC-AUC</td><td class="num">—</td><td class="num">0.508</td><td class="num winner">0.617</td></tr>
+</tbody></table>
+<figure><img src="assets/precision_at_k.svg" alt="Bar chart comparing Precision at 50 for random reference, CTR rule and Logistic Regression"><figcaption>Figure 1. Precision@50 from five-fold client-grouped out-of-fold predictions. The rule identifies more proxy-positive pairs in the top 50 for this evaluation.</figcaption></figure>
+<figure><img src="assets/volume_proxy_rates.svg" alt="Proxy prevalence by first-half impression-volume quartile"><figcaption>Figure 2. Proxy-positive rates by first-half impression-volume quartile, aggregated across the eligible cohort.</figcaption></figure>
+<div class="callout"><strong>Selection decision.</strong> The rule is selected for the top-50 operational review queue because it wins Precision@50, the explicit shortlist objective. Logistic Regression remains a useful secondary ranking signal because its average precision and ROC-AUC are higher. The model does not dominate the rule on every metric.</div>
+
+<h2>5. Limitations and honest framing</h2>
+<ul>
+<li>The target is a retrospective 16–31 March impressions proxy, not a durable decline label or confirmed editorial opportunity.</li>
+<li>Only one monthly partition is evaluated; the grouped folds test generalization across clients, not forward-in-time generalization across months.</li>
+<li>Requiring observations in both windows creates an availability-selected cohort and may exclude sparse or newly observed pages.</li>
+<li>CTR and average position are affected by query mix, device mix, demand, SERP features, seasonality and measurement coverage.</li>
+<li>Predictive association does not show that a content refresh causes impressions to recover.</li>
+<li>This analysis does not infer, reverse-engineer or prove Google's ranking algorithm or causal algorithm-refresh effects.</li>
+</ul>
+<p>Accordingly, results are <strong>observed retrospective evidence</strong> and are suitable for <strong>decision support</strong> and prioritization of human review. They are not causal claims or guaranteed future predictions.</p>
+
+<h2>6. Ranked recommendations and action playbook</h2>
+<p>The executed private queue contains <strong>23,247 candidates</strong>. Its row-level records and hashed identifiers remain local and are not published. The public-facing playbook is:</p>
+<div class="step"><strong>Priority 1 — High-visibility, striking-distance review</strong>Review pages with substantial first-half impressions and average positions 4–20 where CTR is below the training-reference CTR for the same position band. Reason code: <code>high_visibility_striking_distance_review</code>.</div>
+<div class="step"><strong>Priority 2 — Validate the measurement before editing</strong>Check observed-day coverage, impression and click denominators, query mix, device mix and reporting consistency. Do not interpret a CTR gap when coverage is inadequate.</div>
+<div class="step"><strong>Priority 3 — Diagnose the page and search result</strong>Review query intent match, title and meta-description clarity, content freshness, competing results and SERP layout. Choose an editorial action only after this diagnosis.</div>
+<div class="step"><strong>Priority 4 — Monitor rather than force a refresh</strong>If evidence is ambiguous, retain the page for monitoring. Record the decision and define a follow-up measurement window before making changes.</div>
+<p>These are ranked review priorities, not automatic refresh instructions. The selected rule is a triage mechanism; editorial judgment remains required.</p>
+
+<h2>7. Reproducibility</h2>
+<ul>
+<li><a href="https://github.com/Mathilesh-E/flyrank-ml-internship">Complete GitHub repository</a>.</li>
+<li><a href="https://github.com/Mathilesh-E/flyrank-ml-internship/tree/main/work/notebooks">Weekly assignment notebooks</a>.</li>
+<li><a href="https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/main/work/notebooks/capstone.ipynb">Open the Capstone notebook in Google Colab</a>.</li>
+<li><a href="https://github.com/Mathilesh-E/flyrank-ml-internship/blob/main/work/src/flyrank_pipeline.py">Shared analysis and modeling pipeline</a>.</li>
+</ul>
+<p>Run the notebooks in order from the data contract and leakage checks through signal audit, baseline, model, grouped validation, action playbook and Capstone. The full release is accessed through DuckDB over Hugging Face; provide an authorized Hugging Face READ token as a private Colab secret named <code>HF_TOKEN</code>. Never commit credentials or raw exports.</p>
+
+<h2>8. Acknowledgments and data credit</h2>
+<p>Built on the <a href="https://flyrank.ai">FlyRank ML Internship dataset</a>. The analysis uses aggregate, public-safe reporting only; no client names, domains, URLs, private queries, credentials, raw exports or hashed identifiers are published.</p>
+<div class="footer">Research artifact · Generated from the version-controlled FlyRank capstone workflow · Lane 2: Refresh / Content Opportunity Scoring</div>
 </main></body></html>
