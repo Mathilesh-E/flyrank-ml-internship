@@ -29,18 +29,43 @@ def outdir():
 def assets():
     p=root()/"docs"/"assets"; p.mkdir(parents=True,exist_ok=True); return p
 
+def _normalise_hf_token(value):
+    """Accept a plain token or common secret-wrapper dictionaries without exposing it."""
+    if isinstance(value, dict):
+        for key in ("token", "value", "secret", "HF_TOKEN", "access_token"):
+            candidate = value.get(key)
+            if isinstance(candidate, str) and candidate.strip():
+                value = candidate
+                break
+        else:
+            raise TypeError(
+                "HF_TOKEN was returned as a dictionary, but no string token field "
+                "was found. Store the Hugging Face READ token as a plain-text Colab "
+                "Secret named HF_TOKEN, then enable notebook access."
+            )
+    if not isinstance(value, str):
+        raise TypeError("HF_TOKEN must be a plain-text string. Recreate the Colab Secret HF_TOKEN.")
+    value = value.strip()
+    return value or None
+
 def connect():
-    token=os.environ.get("HF_TOKEN")
+    token = _normalise_hf_token(os.environ.get("HF_TOKEN"))
     if not token:
         try:
             from google.colab import userdata
-            token=userdata.get("HF_TOKEN")
-        except Exception: token=None
-    if not token: token=getpass("Hugging Face READ token (hidden): ")
-    if not token: raise RuntimeError("Add HF_TOKEN as a Colab Secret with notebook access enabled.")
-    c=duckdb.connect()
-    c.execute("INSTALL httpfs"); c.execute("LOAD httpfs")
-    escaped=token.replace("'", "''")
+            token = _normalise_hf_token(userdata.get("HF_TOKEN"))
+        except TypeError:
+            raise
+        except Exception:
+            token = None
+    if not token:
+        token = _normalise_hf_token(getpass("Hugging Face READ token (hidden): "))
+    if not token:
+        raise RuntimeError("Add HF_TOKEN as a plain-text Colab Secret with notebook access enabled.")
+    c = duckdb.connect()
+    c.execute("INSTALL httpfs")
+    c.execute("LOAD httpfs")
+    escaped = token.replace("'", "''")
     c.execute("CREATE OR REPLACE SECRET hf (TYPE huggingface, TOKEN '" + escaped + "')")
     del escaped
     del token
