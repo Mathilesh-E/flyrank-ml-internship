@@ -40,7 +40,9 @@ def connect():
     if not token: raise RuntimeError("Add HF_TOKEN as a Colab Secret with notebook access enabled.")
     c=duckdb.connect()
     c.execute("INSTALL httpfs"); c.execute("LOAD httpfs")
-    c.execute("CREATE OR REPLACE SECRET hf (TYPE huggingface, TOKEN ?)",[token])
+    escaped=token.replace("'", "''")
+    c.execute("CREATE OR REPLACE SECRET hf (TYPE huggingface, TOKEN '" + escaped + "')")
+    del escaped
     del token
     return c
 
