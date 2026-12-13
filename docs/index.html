@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlyRank Search Intelligence — Lane 2</title>
+<style>
+body{font:16px/1.7 system-ui,sans-serif;max-width:900px;margin:40px auto;padding:24px;color:#1c2938;background:#f7f8fa}
+main{background:#fff;padding:36px;border:1px solid #dce2e8;border-radius:12px}
+h1,h2{line-height:1.2}h1{font-size:2.5rem}h2{margin-top:2rem;border-bottom:1px solid #dce2e8;padding-bottom:8px}
+.muted{color:#586779}.pending{background:#fff4dc;border:1px solid #edd39c;padding:14px;border-radius:8px}
+a{color:#2457a7}li{margin:8px 0}code{background:#eef1f5;padding:2px 5px;border-radius:4px}
+</style></head><body><main>
+<p class="muted">FLYRANK ML INTERNSHIP · SEARCH INTELLIGENCE · LANE 2</p>
+<h1>Prioritizing pages for search-performance review</h1>
+<p class="muted">A reproducible, leakage-aware ranking study using first-half search signals and a short-window impressions-decline proxy.</p>
+<div class="pending"><strong>Awaiting verified results.</strong> Run the Capstone notebook with authorized FlyRank dataset access. The notebook generates the aggregate metrics, figures and final paper from the executed data. No metrics are fabricated or hard-coded here.</div>
+<h2>Research question</h2>
+<p>Can first-half Google Search Console impressions, clicks, average position, CTR and observation coverage rank page-client pairs for human review of a subsequent short-window impressions-decline proxy?</p>
+<h2>Data and time boundary</h2>
+<p>Dataset: <code>FlyRank/internship-warehouse</code>, table <code>fact_content_daily_performance</code>, March 2026 partition. Features use 1–15 March; the proxy label uses 16–31 March. Eligible rows require GSC observations in both windows.</p>
+<h2>Method</h2>
+<p>A transparent position-band CTR rule is compared with class-weighted Logistic Regression. The primary evaluation is a client-grouped holdout. IDs are grouping keys only, never model features. Future-window fields and the proxy label are excluded from the feature matrix.</p>
+<h2>Results</h2>
+<p>Metrics, cohort summaries and charts will be inserted after the Capstone notebook executes successfully and its aggregate-only outputs are committed.</p>
+<h2>Limitations</h2>
+<ul><li>The target is a retrospective short-window proxy, not a durable decline or refresh outcome.</li><li>The cohort is selected by GSC availability in both halves of one month.</li><li>A grouped holdout is not an out-of-month temporal holdout.</li><li>Predictive association does not prove a content refresh causes recovery or establish Google's ranking algorithm.</li></ul>
+<h2>Action playbook</h2>
+<p>Scores are intended to prioritize human review only. Editors must check query intent, content quality, SERP context, seasonality, measurement coverage and business relevance before taking action.</p>
+<h2>Reproducibility</h2>
+<p><a href="https://github.com/Mathilesh-E/flyrank-ml-internship/tree/main">Project repository</a> · <a href="https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/main/work/notebooks/capstone.ipynb">Open Capstone in Colab</a>.</p>
+<h2>Acknowledgments and data credit</h2>
+<p>Built on the <a href="https://flyrank.ai">FlyRank ML Internship dataset</a>.</p>
+</main></body></html>
