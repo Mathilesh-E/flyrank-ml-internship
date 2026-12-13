@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 0 1200 840" role="img" aria-labelledby="title desc">
+<title id="title">Mathilesh E — FlyRank portfolio identity kit</title>
+<desc id="desc">A one-page visual identity guide using Inter typography, four colours, and a simple M monogram.</desc>
+<rect width="1200" height="840" fill="#F7F8F6"/><rect x="48" y="48" width="1104" height="744" rx="22" fill="#F7F8F6" stroke="#172B3A" stroke-opacity=".2" stroke-width="2"/>
+<text x="96" y="112" fill="#167C80" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3">PORTFOLIO DESIGN SYSTEM</text>
+<text x="96" y="188" fill="#172B3A" font-family="Inter,Arial,sans-serif" font-size="58" font-weight="700">Mathilesh E</text><text x="96" y="230" fill="#263238" font-family="Inter,Arial,sans-serif" font-size="21">FlyRank ML Internship · Visual identity kit</text>
+<rect x="944" y="82" width="144" height="144" rx="28" fill="#172B3A"/><path d="M976 190V122L1016 164L1056 122V190" fill="none" stroke="#F7F8F6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="96" y1="274" x2="1104" y2="274" stroke="#172B3A" stroke-opacity=".2" stroke-width="2"/>
+<text x="96" y="326" fill="#172B3A" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="2">TYPOGRAPHY</text>
+<text x="96" y="386" fill="#172B3A" font-family="Inter,Arial,sans-serif" font-size="36" font-weight="700">Inter · SemiBold / Bold (600 / 700)</text>
+<text x="96" y="430" fill="#263238" font-family="Inter,Arial,sans-serif" font-size="25">Inter · Regular / Medium (400 / 500)</text>
+<text x="96" y="466" fill="#263238" font-family="Inter,Arial,sans-serif" font-size="16">One free font family · hierarchy through size, weight and spacing</text>
+<text x="96" y="532" fill="#172B3A" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="2">FOUR-COLOUR PALETTE</text>
+<g font-family="Inter,Arial,sans-serif"><rect x="96" y="558" width="210" height="94" rx="12" fill="#172B3A"/><text x="96" y="684" fill="#172B3A" font-size="17" font-weight="700">Deep Slate · Main</text><text x="96" y="712" fill="#263238" font-size="16">#172B3A</text>
+<rect x="354" y="558" width="210" height="94" rx="12" fill="#263238"/><text x="354" y="684" fill="#172B3A" font-size="17" font-weight="700">Ink · Text</text><text x="354" y="712" fill="#263238" font-size="16">#263238</text>
+<rect x="612" y="558" width="210" height="94" rx="12" fill="#F7F8F6" stroke="#172B3A" stroke-opacity=".3"/><text x="612" y="684" fill="#172B3A" font-size="17" font-weight="700">Warm White · Background</text><text x="612" y="712" fill="#263238" font-size="16">#F7F8F6</text>
+<rect x="870" y="558" width="210" height="94" rx="12" fill="#167C80"/><text x="870" y="684" fill="#172B3A" font-size="17" font-weight="700">Muted Teal · Accent</text><text x="870" y="712" fill="#263238" font-size="16">#167C80</text></g>
+<line x1="96" y1="750" x2="1104" y2="750" stroke="#172B3A" stroke-opacity=".2"/><text x="96" y="776" fill="#263238" font-family="Inter,Arial,sans-serif" font-size="15">Mood: calm, precise and evidence-led — the design frames the work, never upstages it.</text></svg>
