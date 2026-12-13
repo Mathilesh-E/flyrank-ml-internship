@@ -158,6 +158,74 @@ def evaluate(df,grouped=True):
     m={"split":name,"train_rows":len(tr),"test_rows":len(te),"train_clients":a.client_hash_id.nunique(),"test_clients":b.client_hash_id.nunique(),"client_overlap":overlap,"test_proxy_rate":float(yt.mean()),"random_precision_at_50":float(yt.mean()),"rule_precision_at_50":p_at_k(yt,rs),"model_precision_at_50":p_at_k(yt,ps),"rule_average_precision":ap(yt,rs),"model_average_precision":ap(yt,ps),"rule_roc_auc":auc(yt,rs),"model_roc_auc":auc(yt,ps)}
     return {"metrics":m,"model":fitted,"train":a,"test":b,"y":yt,"model_scores":ps,"rule_scores":rs}
 
+def evaluate_grouped_oof(df,n_splits=5):
+    """Five-fold GroupKFold OOF evaluation; each client's rows stay in one fold."""
+    from sklearn.model_selection import GroupKFold
+    y=df.is_declining_proxy.astype(int).to_numpy()
+    x=matrix(df).reset_index(drop=True)
+    groups=df.client_hash_id.reset_index(drop=True)
+    n_groups=groups.nunique()
+    folds=min(int(n_splits),int(n_groups))
+    if folds<2: raise ValueError("At least two client groups are required for grouped OOF.")
+    model_oof=np.full(len(df),np.nan,dtype=float)
+    rule_oof=np.full(len(df),np.nan,dtype=float)
+    fold_rows=[]
+    splitter=GroupKFold(n_splits=folds)
+    for fold,(tr,te) in enumerate(splitter.split(x,y,groups),start=1):
+        if len(np.unique(y[tr]))<2:
+            raise ValueError(f"Fold {fold} training partition has only one class; grouped OOF is not estimable.")
+        if np.isfinite(model_oof[te]).any() or np.isfinite(rule_oof[te]).any():
+            raise AssertionError("A row was assigned to more than one OOF test fold.")
+        fitted=model()
+        fitted.fit(x.iloc[tr],y[tr])
+        model_oof[te]=fitted.predict_proba(x.iloc[te])[:,1]
+        rule_oof[te]=rule_scores(df.iloc[tr].copy(),df.iloc[te].copy())
+        overlap=len(set(groups.iloc[tr])&set(groups.iloc[te]))
+        if overlap: raise AssertionError(f"Client overlap in fold {fold}.")
+        fold_rows.append({"fold":fold,"train_rows":len(tr),"test_rows":len(te),
+                          "train_clients":groups.iloc[tr].nunique(),
+                          "test_clients":groups.iloc[te].nunique(),
+                          "client_overlap":overlap})
+    if not np.isfinite(model_oof).all() or not np.isfinite(rule_oof).all():
+        raise AssertionError("OOF predictions are incomplete or non-finite.")
+    metrics={
+        "split":"five_fold_client_grouped_oof",
+        "folds":folds,
+        "rows":int(len(df)),
+        "clients":int(n_groups),
+        "client_overlap":0,
+        "test_proxy_rate":float(y.mean()),
+        "random_precision_at_50":float(y.mean()),
+        "rule_precision_at_50":p_at_k(y,rule_oof,50),
+        "model_precision_at_50":p_at_k(y,model_oof,50),
+        "rule_average_precision":ap(y,rule_oof),
+        "model_average_precision":ap(y,model_oof),
+        "rule_roc_auc":auc(y,rule_oof),
+        "model_roc_auc":auc(y,model_oof)
+    }
+    return {"metrics":metrics,"model_scores":model_oof,"rule_scores":rule_oof,
+            "y":y,"folds":fold_rows}
+
+def ranked_queue(df,result):
+    """Private row-level queue ordered by the OOF winner; IDs never enter public output."""
+    m=result["metrics"]
+    use_model=(
+        m["model_precision_at_50"] is not None
+        and m["rule_precision_at_50"] is not None
+        and m["model_average_precision"] is not None
+        and m["rule_average_precision"] is not None
+        and m["model_precision_at_50"]>m["rule_precision_at_50"]
+        and m["model_average_precision"]>m["rule_average_precision"]
+    )
+    score=result["model_scores"] if use_model else result["rule_scores"]
+    q=df.copy()
+    q["rank_score"]=np.asarray(score,dtype=float)
+    q=q.sort_values("rank_score",ascending=False).reset_index(drop=True)
+    q.insert(0,"rank",np.arange(1,len(q)+1))
+    q["selected_ranker"]="logistic_model_grouped_oof" if use_model else "rule_baseline_grouped_oof"
+    q["action"]="human_review_only"
+    return q
+
 def queue(df):
     s=rule_scores(df,df); z=df.copy(); z["score"]=s
     q=z[(z.gsc_impressions_pre15>=z.gsc_impressions_pre15.quantile(.75))&z.gsc_avg_position_pre15.gt(3)&z.gsc_avg_position_pre15.le(20)&z.gsc_ctr_pre15.notna()].copy()
@@ -180,7 +248,9 @@ def public_summary(df,result,q):
     bypos=df.groupby("position_band",observed=True).agg(rows=("is_declining_proxy","size"),proxy_rate=("is_declining_proxy","mean")).reset_index()
     quart=pd.qcut(df.gsc_impressions_pre15.rank(method="first"),4,labels=["Q1","Q2","Q3","Q4"])
     byvol=df.assign(volume_quartile=quart).groupby("volume_quartile",observed=False).agg(rows=("is_declining_proxy","size"),proxy_rate=("is_declining_proxy","mean")).reset_index()
-    return safe({"project":"FlyRank Search Intelligence — Lane 2","partition":"2026-03","feature_window":"2026-03-01 to 2026-03-15","proxy_window":"2026-03-16 to 2026-03-31","n_rows":len(df),"n_clients":df.client_hash_id.nunique(),"proxy_rate":df.is_declining_proxy.mean(),"metrics":result["metrics"],"position_bands":bypos.to_dict("records"),"volume_quartiles":byvol.to_dict("records"),"candidate_count":len(q),"privacy":"Aggregate only; hashed IDs and row-level records excluded."})
+    m=result["metrics"]
+    use_model=(m["model_precision_at_50"] is not None and m["rule_precision_at_50"] is not None and m["model_average_precision"] is not None and m["rule_average_precision"] is not None and m["model_precision_at_50"]>m["rule_precision_at_50"] and m["model_average_precision"]>m["rule_average_precision"])
+    return safe({"project":"FlyRank Search Intelligence — Lane 2","partition":"2026-03","feature_window":"2026-03-01 to 2026-03-15","proxy_window":"2026-03-16 to 2026-03-31","n_rows":len(df),"n_clients":df.client_hash_id.nunique(),"proxy_rate":df.is_declining_proxy.mean(),"metrics":m,"selected_ranker":"logistic_model_grouped_oof" if use_model else "rule_baseline_grouped_oof","position_bands":bypos.to_dict("records"),"volume_quartiles":byvol.to_dict("records"),"candidate_count":len(q),"privacy":"Aggregate only; hashed IDs and row-level records excluded."})
 
 def build_paper(r):
     m=r["metrics"]
@@ -189,7 +259,7 @@ def build_paper(r):
     return """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FlyRank Search Intelligence — Lane 2</title>
 <style>body{font:16px/1.65 system-ui;max-width:900px;margin:40px auto;padding:28px;color:#182235}h1,h2{line-height:1.2}h2{margin-top:2em;border-bottom:1px solid #ddd}img{max-width:100%}table{border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #ddd;text-align:left}.note{color:#596579}</style><body>
 <p class="note">SEARCH INTELLIGENCE · LANE 2 · REPRODUCIBLE RESEARCH</p><h1>Prioritizing pages for search-performance review</h1>
-<h2>Abstract</h2><p>This study asks whether first-half search-performance signals can rank page-client pairs for review of a short-window impressions-decline proxy. It uses the March 2026 FlyRank internship warehouse, with features from 1–15 March and a proxy outcome from 16–31 March. A position-band CTR rule is compared with class-weighted logistic regression on a client-grouped holdout. Precision@50 is """+fmt(m["model_precision_at_50"])+""" for logistic regression, """+fmt(m["rule_precision_at_50"])+""" for the rule and """+fmt(m["random_precision_at_50"])+""" for the random reference. These retrospective results do not establish future decline or causal refresh impact.</p>
+<h2>Abstract</h2><p>This study asks whether first-half search-performance signals can rank page-client pairs for review of a short-window impressions-decline proxy. It uses the March 2026 FlyRank internship warehouse, with features from 1–15 March and a proxy outcome from 16–31 March. A position-band CTR rule is compared with class-weighted logistic regression using five-fold client-grouped out-of-fold validation. Precision@50 is """+fmt(m["model_precision_at_50"])+""" for logistic regression, """+fmt(m["rule_precision_at_50"])+""" for the rule and """+fmt(m["random_precision_at_50"])+""" for the random reference. These retrospective results do not establish future decline or causal refresh impact.</p>
 <h2>1. Introduction</h2><p>The goal is to prioritize human review of pages with potential search-performance opportunity. This is a ranking and triage task, not an automated content-refresh decision.</p><h2>2. Data</h2><p>Source: <a href="https://flyrank.ai">FlyRank ML Internship dataset</a>, table <code>fact_content_daily_performance</code>, March 2026 partition. Unit: client-hash/content-hash pair. Rows require GSC availability in both halves. The eligible cohort contains """+str(r["n_rows"])+""" pairs across """+str(r["n_clients"])+""" clients; proxy prevalence is """+fmt(r["proxy_rate"])+""".</p>
 <h2>3. Methodology</h2><p>Label=1 when second-half daily-average GSC impressions are below 80% of first-half daily average. Five features only: first-half impressions, clicks, average position, CTR and observed days. Logistic regression uses median imputation, scaling and class weighting. The rule uses a training-only impression-weighted CTR reference within position bands. Identifiers are grouping keys only, not features.</p>
 <h2>4. Validation</h2><p>Primary evidence is a 75/25 client-grouped holdout; the model and rule are evaluated on identical test rows. The random-ranking reference is test-set proxy prevalence. This is a single-month grouped holdout, not temporal validation across months.</p>
