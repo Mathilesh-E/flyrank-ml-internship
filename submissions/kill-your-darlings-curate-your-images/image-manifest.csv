@@ -1,0 +1,9 @@
+keeper,portfolio_page,section,purpose,source_path,source_type,decision,notes
+top_feature_importance.svg,Case Study,Model approach,Show relative feature importance,outputs/charts/top_feature_importance.svg,real pipeline SVG,KEEP,Model-specific importance is not causal evidence
+top_reason_codes.svg,Case Study,Explainability,Show reason codes for ranked review candidates,outputs/charts/top_reason_codes.svg,real pipeline SVG,KEEP,Retain original labels and legend
+action_mix.svg,Case Study,Review queue,Show suggested human-review action distribution,outputs/charts/action_mix.svg,real pipeline SVG,KEEP,Describe as suggested actions
+confidence_mix.svg,Case Study,Review queue,Show confidence-band distribution,outputs/charts/confidence_mix.svg,real pipeline SVG,KEEP,Do not call confidence certainty
+trend_distribution.svg,Case Study,Data overview,Show trend-category distribution,outputs/charts/trend_distribution.svg,real pipeline SVG,KEEP,Identify as bundled anonymized sample
+abstract_navy_teal_hero,Home,Hero,Decorative technology atmosphere,not-retained,AI-generated concept,REJECT,Generic AI/SaaS mood; no project evidence; competes with real charts
+synthetic_dashboard_collage,Home or Case Study,Not applicable,Would imitate product UI or results,not-created-as-keeper,AI-generated concept,REJECT,Could fabricate interface elements metrics URLs or results
+AI_portrait,About and Contact,Portrait,Represent the portfolio owner,not-used,AI-generated image,REJECT,Use a real approved photograph or omit the portrait
