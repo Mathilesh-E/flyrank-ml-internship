@@ -42,8 +42,9 @@ In Google Colab, add a Secret named `HF_TOKEN`, paste your Hugging Face READ tok
 - Required coverage: at least one GSC-observed day in both windows.
 - Baseline: top-quartile impressions, positions 4–20, ranked by visibility and CTR shortfall against training-only position-band reference.
 - Model: median imputation, scaling and class-weighted Logistic Regression.
-- Primary validation: 75/25 client-grouped holdout. The split is rejected if clients overlap or either side lacks a class.
-- Secondary validation: stratified random split for diagnostic comparison only.
+- W06 validation audit: separate 75/25 client-grouped holdout with a zero-overlap assertion.
+- Final Capstone comparison: five-fold GroupKFold out-of-fold predictions, with each client held out once. The final ranker is selected only if the model beats the rule on both Precision@50 and average precision.
+- W05 stratified random split is diagnostic only, not the final generalization estimate.
 
 All CTR reference values used for model evaluation are learned from the training partition only. IDs are grouping keys, never model features. The private queue is saved to `work/outputs/private_action_queue.csv` and is gitignored.
 
