@@ -58,8 +58,9 @@ For the next case, I will provide the project-specific facts, evidence, and link
 - [x] A dated reminder checkpoint is documented above.
 - [x] The plan explicitly preserves the existing Claude Project context.
 - [x] Reminder successfully created and active for 21 December 2026, 7:00 PM IST.
-- [ ] Publish the Smart Data Analyst case study after verifying the project evidence.
+- [x] Create a publication-ready Smart Data Analyst case study draft with repository-backed evidence and explicit verification caveats: [smart-data-analyst-case-study.md](./smart-data-analyst-case-study.md).
+- [ ] Add the case study to the existing public portfolio, match its current visual style, and verify the published URL. This final external publishing step is blocked until the portfolio URL/repository is identified.
 
 ---
 
-**Submission note:** This document is the short portfolio-continuity plan. The reminder confirmation should be retained separately as evidence that the nudge was actually set.
+**Submission note:** This document is the short portfolio-continuity plan. The case-study draft is stored beside it in this folder. The reminder confirmation should be retained separately as evidence that the nudge was actually set.
