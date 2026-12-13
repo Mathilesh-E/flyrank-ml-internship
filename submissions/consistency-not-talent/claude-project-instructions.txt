@@ -1,3 +1,0 @@
-Apply this visual identity consistently to every FlyRank portfolio page and case study.
-
-Typography: use Inter SemiBold/Bold (600/700) for headings and Inter Regular/Medium (400/500) for body text. Use only this palette: Deep Slate #172B3A, Ink #263238, Warm White #F7F8F6, and Muted Teal #167C80. Use teal sparingly for links and small highlights. Keep layouts calm, precise and evidence-led, with left alignment, a consistent content width and generous whitespace. The design must frame the work, never upstage it. Prioritise genuine project charts, notebook screenshots and verified outputs; never invent data or use generated images as evidence. Do not add extra fonts, accent colours, gradients, glowing effects or decorative animation.
