@@ -185,6 +185,7 @@ footer a{color:#a7d7d0}
       <thead><tr><th>Rank</th><th>Impressions</th><th>Avg. position</th><th>CTR</th><th>Score</th><th>Action</th></tr></thead>
       <tbody><tr><td colspan="6">Waiting for executed ML-10 recommendations.</td></tr></tbody>
     </table>
+    <p id="reasonCode" class="small">Reason code and action will load from the executed result receipt.</p>
     <div class="callout"><strong>Human review checklist:</strong> confirm query intent, current page quality, seasonal patterns, SERP features, device mix, previous edits, and business relevance. Do not automatically rewrite, merge, prune, delete, or publish pages from this score.</div>
   </section>
 
@@ -234,7 +235,9 @@ footer a{color:#a7d7d0}
     document.getElementById("modelAP").textContent=dec(d.model_average_precision);
     document.getElementById("ruleAUC").textContent=dec(d.rule_roc_auc);
     document.getElementById("modelAUC").textContent=dec(d.model_roc_auc);
-    const selected=d.selected_ranker==="logistic_model_grouped_oof"?"Logistic Regression":"the transparent rule baseline";
+    const modelSelected=d.selected_ranker==="logistic_model_grouped_oof";
+    const selected=modelSelected?"Logistic Regression":"the transparent rule baseline";
+    const selectedP50=modelSelected?d.model_precision_at_50:d.rule_precision_at_50;
     document.getElementById("resultInterpretation").textContent=
       "Selected ranker: "+selected+". The model is retained only if it beats the rule on both grouped out-of-fold Precision@50 and average precision. Proxy base rate: "+pct(d.base_rate)+".";
     document.getElementById("abstractText").textContent=
@@ -247,12 +250,13 @@ footer a{color:#a7d7d0}
       const body=document.querySelector("#recommendationTable tbody");body.innerHTML="";
       d.top10_public.forEach(r=>{
         const tr=document.createElement("tr");
-        [r.rank,num(r.impressions),Number.isFinite(Number(r.position))?Number(r.position).toFixed(1):"—",
-         Number.isFinite(Number(r.ctr))?Number(r.ctr).toFixed(3)+"%":"—",dec(r.rank_score),r.action]
+        [r.rank,num(r.impressions),r.position!==null && r.position!==undefined && Number.isFinite(Number(r.position))?Number(r.position).toFixed(1):"—",
+         r.ctr!==null && r.ctr!==undefined && Number.isFinite(Number(r.ctr))?Number(r.ctr).toFixed(3)+"%":"—",dec(r.rank_score),r.action]
          .forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});
         body.appendChild(tr);
       });
     }
+    document.getElementById("reasonCode").textContent="Reason code: "+d.reason_code+" · Action: "+d.action;
     status.style.display="none";
   }catch(error){
     status.textContent="Results are not yet published. Run ML-10, then commit docs/assets/capstone_results.json and the two chart files. The page intentionally does not invent metrics.";
