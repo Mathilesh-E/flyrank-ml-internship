@@ -1,1 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820"><rect width="1200" height="820" fill="#F7F8F6"/><rect x="50" y="50" width="1100" height="720" rx="24" fill="#FFFFFF" stroke="#DCE5E2" stroke-width="2"/><text x="100" y="125" fill="#167C80" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="3">FLYRANK · WEEK 03 IDENTITY</text><text x="100" y="220" fill="#172B3A" font-family="Inter,Arial,sans-serif" font-size="58" font-weight="700">Quiet, analytical,</text><text x="100" y="285" fill="#172B3A" font-family="Inter,Arial,sans-serif" font-size="58" font-weight="700">evidence-led.</text><text x="100" y="340" fill="#344955" font-family="Inter,Arial,sans-serif" font-size="23">Inter 600/700 headings · Inter 400/500 body</text><rect x="930" y="110" width="120" height="120" rx="24" fill="#172B3A"/><path d="M960 195V145L990 175L1020 145V195" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1027" cy="138" r="7" fill="#167C80"/><text x="100" y="430" fill="#172B3A" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700">COLOUR PALETTE</text><g font-family="Inter,Arial,sans-serif" font-size="18"><rect x="100" y="465" width="180" height="110" rx="12" fill="#172B3A"/><text x="100" y="610" fill="#172B3A">Deep slate · #172B3A</text><rect x="315" y="465" width="180" height="110" rx="12" fill="#344955"/><text x="315" y="610" fill="#172B3A">Slate · #344955</text><rect x="530" y="465" width="180" height="110" rx="12" fill="#F7F8F6" stroke="#DCE5E2"/><text x="530" y="610" fill="#172B3A">Warm white · #F7F8F6</text><rect x="745" y="465" width="180" height="110" rx="12" fill="#167C80"/><text x="745" y="610" fill="#172B3A">Teal · #167C80</text><rect x="960" y="465" width="90" height="110" rx="12" fill="#DCE5E2"/><text x="960" y="610" fill="#172B3A">Mist</text></g><text x="100" y="690" fill="#344955" font-family="Inter,Arial,sans-serif" font-size="20">8pt spacing rhythm · generous whitespace · real work stays centre-stage</text><text x="100" y="730" fill="#60727A" font-family="Inter,Arial,sans-serif" font-size="16">Style: calm, confident, clear. The portfolio is the frame, not the painting.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 0 1200 840" role="img" aria-labelledby="t d">
+<title id="t">Mathilesh E — portfolio visual identity kit</title>
+<desc id="d">One-page style guide with Inter typography, a four-colour palette, a simple M monogram, and a two-line style note.</desc>
+<rect width="1200" height="840" fill="#F7F8F6"/>
+<rect x="54" y="48" width="1092" height="744" rx="22" fill="#F7F8F6" stroke="#172B3A" stroke-opacity=".18" stroke-width="2"/>
+<text x="100" y="116" fill="#167C80" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3">PORTFOLIO DESIGN SYSTEM</text>
+<text x="100" y="190" fill="#172B3A" font-family="Inter,Arial,sans-serif" font-size="54" font-weight="700">Mathilesh E</text>
+<text x="100" y="232" fill="#263238" font-family="Inter,Arial,sans-serif" font-size="21">FlyRank ML Internship · Visual identity kit</text>
+<rect x="925" y="88" width="150" height="150" rx="28" fill="#172B3A"/>
+<path d="M958 194V132L1000 174L1042 132V194" fill="none" stroke="#F7F8F6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="100" y1="278" x2="1100" y2="278" stroke="#172B3A" stroke-opacity=".18" stroke-width="2"/>
+<text x="100" y="330" fill="#172B3A" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="2">TYPE</text>
+<text x="100" y="390" fill="#172B3A" font-family="Inter,Arial,sans-serif" font-size="36" font-weight="700">Inter · 600 / 700</text>
+<text x="100" y="434" fill="#263238" font-family="Inter,Arial,sans-serif" font-size="25" font-weight="400">Inter · 400 / 500</text>
+<text x="100" y="470" fill="#263238" font-family="Inter,Arial,sans-serif" font-size="16">One free font family · hierarchy through size, weight and spacing</text>
+<text x="100" y="538" fill="#172B3A" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="2">COLOUR PALETTE</text>
+<g font-family="Inter,Arial,sans-serif">
+<rect x="100" y="566" width="210" height="96" rx="12" fill="#172B3A"/>
+<text x="100" y="696" fill="#172B3A" font-size="17" font-weight="700">Deep Slate</text><text x="100" y="724" fill="#263238" font-size="16">#172B3A · Main</text>
+<rect x="350" y="566" width="210" height="96" rx="12" fill="#263238"/>
+<text x="350" y="696" fill="#172B3A" font-size="17" font-weight="700">Ink</text><text x="350" y="724" fill="#263238" font-size="16">#263238 · Text</text>
+<rect x="600" y="566" width="210" height="96" rx="12" fill="#F7F8F6" stroke="#172B3A" stroke-opacity=".25"/>
+<text x="600" y="696" fill="#172B3A" font-size="17" font-weight="700">Warm White</text><text x="600" y="724" fill="#263238" font-size="16">#F7F8F6 · Background</text>
+<rect x="850" y="566" width="210" height="96" rx="12" fill="#167C80"/>
+<text x="850" y="696" fill="#172B3A" font-size="17" font-weight="700">Muted Teal</text><text x="850" y="724" fill="#263238" font-size="16">#167C80 · Accent</text>
+</g>
+<line x1="100" y1="754" x2="1100" y2="754" stroke="#172B3A" stroke-opacity=".18"/>
+<text x="100" y="780" fill="#263238" font-family="Inter,Arial,sans-serif" font-size="14">Calm · precise · evidence-led — the design frames the work, never upstages it.</text>
+</svg>
