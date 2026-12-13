@@ -1,0 +1,28 @@
+{
+  "project": "FlyRank Search Intelligence — Lane 2",
+  "partition": "2026-03",
+  "feature_window": "2026-03-01 to 2026-03-15",
+  "proxy_window": "2026-03-16 to 2026-03-31",
+  "n_rows": 141467,
+  "n_clients": 43,
+  "proxy_rate": 0.300197,
+  "metrics": {
+    "split": "five_fold_client_grouped_oof",
+    "folds": 5,
+    "rows": 141467,
+    "clients": 43,
+    "client_overlap": 0,
+    "test_proxy_rate": 0.300197,
+    "random_precision_at_50": 0.300197,
+    "rule_precision_at_50": 0.58,
+    "model_precision_at_50": 0.5,
+    "rule_average_precision": 0.320347,
+    "model_average_precision": 0.381219,
+    "rule_roc_auc": 0.508449,
+    "model_roc_auc": 0.616947
+  },
+  "selected_ranker": "rule_baseline_grouped_oof",
+  "candidate_count": 23247,
+  "reason_code": "high_visibility_striking_distance_review",
+  "privacy": "Aggregate metrics only. No client names, domains, URLs, private queries, credentials, raw exports or hashed identifiers."
+}
