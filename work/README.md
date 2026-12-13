@@ -51,8 +51,8 @@ All CTR reference values used for model evaluation are learned from the training
 ## Deliverables created by Capstone
 
 - `docs/assets/capstone_results.json` — aggregate-only metrics and cohort summaries.
-- `docs/assets/precision_at_k.png` — five-fold client-grouped out-of-fold Precision@50 comparison.
-- `docs/assets/volume_proxy_rates.png` — proxy rate by first-half impression quartile.
+- `docs/assets/precision_at_k.svg` — public Precision@50 comparison currently embedded in the paper.
+- `docs/assets/capstone_results.json` — aggregate-only evaluation receipt. The reproducible Capstone generator can also emit PNG versions of the two charts, including proxy-rate-by-volume-quartile, when rerun.
 - `docs/index.html` — research paper generated from the executed results.
 - `work/outputs/private_action_queue.csv` — local/private queue containing pseudonymous IDs; do not publish.
 
@@ -61,7 +61,7 @@ The public paper contains aggregate metrics only. It does not publish client/con
 ## Publish and submit
 
 1. Run Capstone successfully in Colab.
-2. Commit the three files in `docs/assets/` and the updated `docs/index.html` to the `main` branch. Do not commit the private CSV.
+2. Keep the aggregate-only results receipt, public chart asset(s), and `docs/index.html` committed on `main`. Do not commit the private CSV.
 3. Open [Repository Settings → Pages](https://github.com/Mathilesh-E/flyrank-ml-internship/settings/pages) and set **Build and deployment → Source** to **GitHub Actions**. Save if prompted. The included Pages workflow deploys the `docs/` folder.
 4. Wait for the Pages workflow to succeed, open the deployed paper URL, and verify both charts load.
 5. The canonical URL is `https://mathilesh-e.github.io/flyrank-ml-internship/`; it is already recorded on one line in `submission/paper_url.txt`. After deployment, open it and verify the paper and both PNG charts load.
