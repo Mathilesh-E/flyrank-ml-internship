@@ -42,8 +42,14 @@ def _normalise_hf_token(value):
             if isinstance(candidate, str) and candidate.strip():
                 return candidate.strip()
         return None
-    # Secret wrapper objects sometimes expose their payload through a value attribute.
-    candidate = getattr(value, "value", None)
+    # Some Colab secret wrappers expose a .value property, but that property
+    # can itself raise (including TypeError) when the secret is unavailable or
+    # the wrapper is not a plain-text secret. Treat that as unsupported and let
+    # connect() fall back to the hidden prompt.
+    try:
+        candidate = getattr(value, "value", None)
+    except Exception:
+        candidate = None
     if isinstance(candidate, str) and candidate.strip():
         return candidate.strip()
     return None
