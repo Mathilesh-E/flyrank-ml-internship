@@ -1,60 +1,73 @@
-# work/ — your space
+# FlyRank Search Intelligence — rebuilt capstone
 
-Everything you build lives here: lane experiments, notebooks, figures, and your capstone
-report. The rest of the repo is the shared reference; this folder is yours.
+**Working branch:** `main`  
+**Lane:** Lane 2 — Refresh / Content Opportunity Scoring  
+**Research unit:** pseudonymized client-content pair  
+**Dataset:** `FlyRank/internship-warehouse`, `fact_content_daily_performance`, March 2026 partition
 
-## Rules of the road
+This rebuild uses one shared implementation at `work/src/flyrank_pipeline.py`. The weekly notebooks are intentionally thin: each imports the same functions so the feature definition, baseline, validation and outputs cannot silently drift between notebooks.
 
-1. **Copy, don't edit.** Need to change the pipeline? Copy the script here
-   (e.g. `work/scripts/03_train_model_v2.py`) or adjust the feature lists in
-   `scripts/ml_utils.py`. The reference pipeline in `scripts/` stays pristine — it's the
-   baseline you compare against, and reviewers expect to find it unchanged.
-2. **No datasets in git.** CSVs inside `work/` are gitignored, and CI fails if any dataset
-   CSV is committed anywhere in the repo. Small summary tables belong in your report as
-   markdown, not as data files. Metrics JSONs are the opposite: keep files like
-   `work/outputs/*.json` **committed** — they are the receipts your report's numbers trace
-   back to. Don't add ignore rules that hide them.
-3. **Stay reproducible.** Fix your random seeds and note them in your report. Someone with a
-   fresh clone should be able to re-run your work from your instructions alone.
-4. **Public-safety language.** Everything here may end up public with your submission:
-   observed / measured / directional / decision-support — no client-identifying details,
-   no causal claims without a design (see `DATA_USE.md`).
+## What is rebuilt
 
-## Suggested layout
+- W03 Feature Leakage Check — explicit decision-time boundary and leakage assertions.
+- W04 Signal Audit — volume and position-band descriptive analysis.
+- W04 Baseline Score — transparent training-reference CTR baseline and private review queue.
+- W05 Model — Logistic Regression compared with the rule on a stratified random diagnostic split.
+- W06 Validation Audit — primary client-grouped holdout; checks zero client overlap.
+- W07 Action Playbook — local ranked queue and human-review steps.
+- Capstone — grouped evaluation, aggregate-only result receipt, charts and research-paper HTML.
+- CI — syntax, notebook JSON and synthetic categorical-data regression tests.
 
-```text
-work/
-  notebooks/            your experiment notebooks
-  scripts/              copied + modified pipeline pieces
-  figures/              charts for your report
-  capstone_report.md    your capstone write-up (start from the template)
-```
+The earlier `w03_data_contract.ipynb` (the saved ML-04/data-contract work) is retained and not overwritten by this rebuild.
 
-## Capstone
+## Run order
 
-Copy `capstone_report_template.md` to `capstone_report.md` and fill it in as you go — it
-mirrors the eight axes your work is graded on, so writing it early keeps you honest.
+1. Keep your completed ML-04 / `w03_data_contract.ipynb` saved.
+2. Run [W03 Feature Leakage Check](https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/main/work/notebooks/w03_feature_leakage_check.ipynb).
+3. Run [W04 Signal Audit](https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/main/work/notebooks/w04_signal_audit.ipynb).
+4. Run [W04 Baseline Score](https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/main/work/notebooks/w04_baseline_score.ipynb).
+5. Run [W05 Model](https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/main/work/notebooks/w05_model.ipynb).
+6. Run [W06 Validation Audit](https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/main/work/notebooks/w06_validation_audit.ipynb).
+7. Run [W07 Action Playbook](https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/main/work/notebooks/w07_action_playbook.ipynb).
+8. Run [Capstone](https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/main/work/notebooks/capstone.ipynb).
 
-## Your assignment index
+### Authentication
 
-Your skeleton notebooks are already in `notebooks/` — one per assignment, pre-named.
-Tick them off as you go; this table is the map of your work (each badge opens the notebook
-in Colab, straight from your repo):
+In Google Colab, add a Secret named `HF_TOKEN`, paste your Hugging Face READ token into that secret, and enable notebook access. The token is never printed or written into the repository. The dataset is gated; successful access depends on the account having permission.
 
-| Notebook | Assignment | Open | Status |
-|---|---|---|---|
-| `notebooks/w01_research_question.ipynb` | ML-02 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/main/work/notebooks/w01_research_question.ipynb?flush_cache=true) | ☐ |
-| `notebooks/w02_ml_task_framing.ipynb` | ML-03 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/main/work/notebooks/w02_ml_task_framing.ipynb?flush_cache=true) | ☐ |
-| `notebooks/w03_data_contract.ipynb` | ML-04 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/main/work/notebooks/w03_data_contract.ipynb?flush_cache=true) | ☐ |
-| `notebooks/w03_feature_leakage_check.ipynb` | ML-05 — optional stretch (card retired 2026-07-13; its core lives in ML-04 now) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/main/work/notebooks/w03_feature_leakage_check.ipynb?flush_cache=true) | optional |
-| `notebooks/w04_signal_audit.ipynb` | ML-06 — optional stretch (card retired 2026-07-13; its core lives in ML-07 now) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/main/work/notebooks/w04_signal_audit.ipynb?flush_cache=true) | optional |
-| `notebooks/w04_baseline_score.ipynb` | ML-07 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/main/work/notebooks/w04_baseline_score.ipynb?flush_cache=true) | ☐ |
-| `notebooks/w05_model.ipynb` | ML-08 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/main/work/notebooks/w05_model.ipynb?flush_cache=true) | ☐ |
-| `notebooks/w06_validation_audit.ipynb` | ML-09 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/main/work/notebooks/w06_validation_audit.ipynb?flush_cache=true) | ☐ |
-| `notebooks/w07_action_playbook.ipynb` | ML-10 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/main/work/notebooks/w07_action_playbook.ipynb?flush_cache=true) | ☐ |
-| `notebooks/capstone.ipynb` | ML-11 (the paper mirrors it) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/main/work/notebooks/capstone.ipynb?flush_cache=true) | ☐ |
-| closing section of `notebooks/capstone.ipynb` | ML-12 — 5-min demo outline + social-post cut + employer-facing summary | (same notebook, last markdown cells) | ☐ |
+### What the pipeline measures
 
-When your paper is deployed, put its exact URL in `../submission/paper_url.txt` (one line).
-ML-12 lives in your capstone notebook's closing markdown cells — it's the smallest card and
-the easiest to forget, which is exactly why it has a row here.
+- Features: first-half impressions, clicks, average position, CTR and observed days (1–15 March).
+- Proxy label: second-half daily-average impressions (16–31 March) below 80% of first-half daily average.
+- Required coverage: at least one GSC-observed day in both windows.
+- Baseline: top-quartile impressions, positions 4–20, ranked by visibility and CTR shortfall against training-only position-band reference.
+- Model: median imputation, scaling and class-weighted Logistic Regression.
+- W06 validation audit: separate 75/25 client-grouped holdout with a zero-overlap assertion.
+- Final Capstone comparison: five-fold GroupKFold out-of-fold predictions, with each client held out once. The final ranker is selected only if the model beats the rule on both Precision@50 and average precision.
+- W05 stratified random split is diagnostic only, not the final generalization estimate.
+
+All CTR reference values used for model evaluation are learned from the training partition only. IDs are grouping keys, never model features. The private queue is saved to `work/outputs/private_action_queue.csv` and is gitignored.
+
+## Deliverables created by Capstone
+
+- `docs/assets/capstone_results.json` — aggregate-only metrics and cohort summaries.
+- `docs/assets/precision_at_k.png` — grouped holdout Precision@50 comparison.
+- `docs/assets/volume_proxy_rates.png` — proxy rate by first-half impression quartile.
+- `docs/index.html` — research paper generated from the executed results.
+- `work/outputs/private_action_queue.csv` — local/private queue containing pseudonymous IDs; do not publish.
+
+The public paper contains aggregate metrics only. It does not publish client/content hashes, client names, domains, page URLs, private queries, raw exports or credentials.
+
+## Publish and submit
+
+1. Run Capstone successfully in Colab.
+2. Commit the three files in `docs/assets/` and the updated `docs/index.html` to the `main` branch. Do not commit the private CSV.
+3. In GitHub, open **Settings → Pages** and set the source to **GitHub Actions**. The included Pages workflow deploys the `docs/` folder.
+4. Wait for the Pages workflow to succeed, open the deployed paper URL, and verify both charts load.
+5. Replace the placeholder in `submission/paper_url.txt` with the exact deployed URL (one line).
+
+## Honest limitations
+
+This is a retrospective, one-month, GSC-only proxy analysis. It is not a verified long-term decline label, not a temporal holdout across months, not proof of Google's ranking algorithm, and not evidence that refreshing a page causes recovery. Recommendations are for human review only.
+
+**Data credit:** Built on the [FlyRank ML Internship dataset](https://flyrank.ai).
