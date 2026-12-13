@@ -1,267 +1,31 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A reproducible study of content review prioritisation using first-half search signals and client-grouped validation on the FlyRank ML Internship warehouse.">
-<meta name="theme-color" content="#172B3A">
-<title>Which Pages Should Be Reviewed First? | FlyRank Search Intelligence</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlyRank Search Intelligence — Lane 2</title>
 <style>
-:root{
-  --slate:#172B3A;--ink:#263238;--paper:#F7F8F6;--white:#fff;
-  --teal:#167C80;--muted:#66747b;--line:#dce3e1;--soft:#eaf2f0;
-  --serif:Georgia,"Times New Roman",serif;
-  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.68 var(--sans)}
-a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}
-a:hover{color:var(--slate)}
-header{background:var(--slate);color:#f5f7f6;padding:18px 24px}
-.nav{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.brand{font-weight:750;letter-spacing:.04em;font-size:13px;text-transform:uppercase}
-.navlinks{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}
-.navlinks a{color:#dce9e6;text-decoration:none}
-main{max-width:980px;margin:0 auto;padding:42px 24px 80px}
-.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:750}
-h1,h2,h3{line-height:1.2;color:var(--slate)}
-h1{font:700 clamp(36px,6vw,60px)/1.06 var(--serif);letter-spacing:-.035em;max-width:820px;margin:14px 0 18px}
-h2{font:700 30px/1.18 var(--serif);letter-spacing:-.02em;margin:0 0 18px}
-h3{font-size:17px;margin:22px 0 8px}
-.deck{font:21px/1.5 var(--serif);color:#4d5a60;max-width:760px}
-.meta{color:var(--muted);font-size:13px;margin:20px 0 28px}
-.abstract{background:var(--white);border-left:4px solid var(--teal);padding:22px 26px;margin:30px 0 46px;box-shadow:0 4px 18px rgba(23,43,58,.05)}
-.abstract h2{font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px}
-.abstract p{margin:0;font:17px/1.7 var(--serif)}
-section{padding:34px 0;border-top:1px solid var(--line);scroll-margin-top:20px}
-section p{max-width:820px}
-.lead{font-size:18px;color:#425158}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
-.metric{background:var(--white);border:1px solid var(--line);padding:16px;border-radius:10px}
-.metric strong{display:block;font:700 27px var(--serif);color:var(--slate)}
-.metric span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
-.callout{background:var(--soft);padding:15px 18px;border-radius:8px;margin:18px 0}
-table{width:100%;border-collapse:collapse;background:var(--white);font-size:14px;margin:16px 0 22px}
-th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#53636a;background:#f0f4f2}
-tbody tr:last-child td{border-bottom:0}
-.formula{background:#eef2f0;padding:14px 16px;border-radius:8px;font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
-.chart{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:14px;margin:20px 0}
-.chart img{display:block;width:100%;height:auto}
-.caption{font-size:13px;color:var(--muted);margin:8px 2px 0}
-.small{font-size:13px;color:var(--muted)}
-ul{padding-left:22px}
-li{margin:7px 0}
-footer{background:var(--slate);color:#dce5e2;padding:28px 24px}
-footer div{max-width:980px;margin:auto;font-size:13px}
-footer a{color:#a7d7d0}
-.status{background:#fff7e6;border:1px solid #f0d8a5;color:#72530e;padding:12px 14px;border-radius:8px;margin:20px 0}
-@media(max-width:720px){main{padding:28px 18px 60px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.navlinks{gap:9px}.deck{font-size:18px}h2{font-size:26px}}
-@media print{header,.navlinks{display:none}body{background:#fff}main{padding:0;max-width:none}section{break-inside:avoid}.metric,.abstract,.chart{box-shadow:none}}
-</style>
-</head>
-<body>
-<header>
-  <div class="nav">
-    <div class="brand">Applied Search Intelligence · Lane 2</div>
-    <nav class="navlinks" aria-label="Paper sections">
-      <a href="#introduction">Problem</a><a href="#data">Data</a><a href="#method">Method</a>
-      <a href="#results">Results</a><a href="#recommendations">Actions</a><a href="#repro">Reproducibility</a>
-    </nav>
-  </div>
-</header>
-<main>
-  <div class="kicker">FlyRank ML Internship · Research Paper</div>
-  <h1>Which Pages Should Be Reviewed First?</h1>
-  <p class="deck">Ranking content opportunities from observable search signals, with client-grouped validation and a human-in-the-loop action queue.</p>
-  <p class="meta">Mathilesh E · 2026 · Refresh / Content Opportunity Scoring</p>
-
-  <div class="abstract" id="abstract">
-    <h2>Abstract</h2>
-    <p id="abstractText">This study asks whether first-half search signals can rank page-client pairs for human review when second-half daily-average impressions fall below a defined threshold. It uses the March 2026 FlyRank warehouse partition and five Google Search Console features observed from 1–15 March. A transparent rule and class-weighted Logistic Regression are compared using five-fold client-grouped out-of-fold validation. Final performance values load from the executed, public-safe result receipt. The resulting list is a decision-support queue for human review, not a prediction of refresh impact or Google's ranking algorithm.</p>
-  </div>
-
-  <div id="loadingStatus" class="status">Loading the executed ML-10 result receipt. If this message remains, the public-safe file <code>assets/capstone_results.json</code> has not yet been committed.</div>
-
-  <section id="introduction">
-    <div class="kicker">01 · Introduction</div>
-    <h2>The decision: where should limited editorial review time go?</h2>
-    <p class="lead">Large content portfolios contain more pages than an editor can inspect at once. The practical question is not whether a score can label every page as good or bad; it is whether observable search signals can produce a useful first-pass review order.</p>
-    <p>This study frames the task as ranking page-client pairs for human review. A high score means “inspect this page sooner”, not “refresh this page automatically”. A false positive consumes review time; a false negative leaves a potentially useful opportunity unexamined. The editor remains responsible for checking the page, query intent, SERP context, seasonality, business value, and recent changes.</p>
-  </section>
-
-  <section id="data">
-    <div class="kicker">02 · Data</div>
-    <h2>A time-bounded slice of the warehouse</h2>
-    <p>The analysis uses the gated <code>FlyRank/internship-warehouse</code> release (build <code>v20260703</code>), specifically <code>fact_content_daily_performance</code>. The development partition is March 2026. The daily fact grain is report date × client × content; the modeling unit is one pseudonymized client-content pair.</p>
-    <div class="grid">
-      <div class="metric"><strong>9.84M</strong><span>daily fact rows in March</span></div>
-      <div class="metric"><strong>55</strong><span>clients represented</span></div>
-      <div class="metric"><strong>331K</strong><span>distinct content items</span></div>
-      <div class="metric"><strong id="nPairs">—</strong><span>eligible page-client pairs</span></div>
-    </div>
-    <table>
-      <tbody>
-        <tr><th>Decision moment</th><td>End of 15 March 2026</td></tr>
-        <tr><th>Feature window</th><td>1–15 March 2026</td></tr>
-        <tr><th>Proxy window</th><td>16–31 March 2026</td></tr>
-        <tr><th>Availability filter</th><td><code>gsc_data_available IS TRUE</code></td></tr>
-        <tr><th>Population rule</th><td>At least one observed GSC day in each half of March</td></tr>
-      </tbody>
-    </table>
-    <p>June's final-month <code>_sample</code> partition was excluded. GA4 fields, client names, domains, page URLs, titles, raw/private queries, credentials, product flags, and IDs as model features were excluded. Pseudonymous IDs are used only to group records and validate client separation.</p>
-    <div class="callout"><strong>Coverage caveat.</strong> Requiring observations in both halves makes the proxy computable, but it can select pages with more consistent measurement coverage. The results therefore describe the observed cohort, not every page in the full warehouse.</div>
-  </section>
-
-  <section id="method">
-    <div class="kicker">03 · Methodology</div>
-    <h2>Five decision-time features, one transparent baseline, one readable model</h2>
-    <h3>Features available by 15 March</h3>
-    <ul>
-      <li>First-half GSC impressions</li>
-      <li>First-half GSC clicks</li>
-      <li>First-half average position</li>
-      <li>First-half CTR</li>
-      <li>Number of observed GSC days</li>
-    </ul>
-    <h3>Proxy label</h3>
-    <p>A page-client pair receives a positive proxy label when its second-half daily-average GSC impressions are below 80% of its first-half daily average. This is a short-window movement label, not a long-term decline diagnosis and not a refresh outcome.</p>
-    <div class="formula">proxy = 1 if (impressions₂ / observed_days₂) &lt; 0.8 × (impressions₁ / observed_days₁)</div>
-    <h3>Transparent rule baseline</h3>
-    <p>The rule prioritises pages in the top quartile of first-half impressions and with average positions between 4 and 20. Its score combines visibility with a position-band CTR shortfall against an impression-weighted reference CTR estimated from the training fold.</p>
-    <div class="formula">rule score = log(1 + first-half impressions) × (1 + relative CTR shortfall)</div>
-    <h3>Learned model and validation</h3>
-    <p>The learned model is class-weighted Logistic Regression. Impressions and clicks are log-transformed; missing numeric values are imputed and features standardized within each training fold. Five-fold <code>GroupKFold</code> validation holds out entire clients. Each row receives an out-of-fold prediction from a model that did not train on its client. Baseline thresholds and CTR references are also fitted on each fold's training rows only.</p>
-    <p>Precision@50 is the primary ranking metric; average precision and ROC-AUC provide whole-list context. The model is selected for the action queue only if it beats the rule on both Precision@50 and average precision.</p>
-    <p class="small">Leakage controls: no future-window or label-derived fields enter the feature matrix; IDs are grouping keys only; the final-month sample is not used. A deliberate label-copy leakage demonstration is documented in the earlier data-contract notebook.</p>
-  </section>
-
-  <section id="results">
-    <div class="kicker">04 · Results</div>
-    <h2>Does the model beat the rule?</h2>
-    <div class="grid">
-      <div class="metric"><strong id="baseRate">—</strong><span>proxy base rate</span></div>
-      <div class="metric"><strong id="ruleP50">—</strong><span>rule Precision@50</span></div>
-      <div class="metric"><strong id="modelP50">—</strong><span>model Precision@50</span></div>
-      <div class="metric"><strong id="selectedRanker">—</strong><span>selected ranker</span></div>
-    </div>
-    <table id="metricTable">
-      <thead><tr><th>Ranker</th><th>Precision@50</th><th>Average precision</th><th>ROC-AUC</th></tr></thead>
-      <tbody>
-        <tr><td>Transparent rule baseline</td><td id="ruleP50Table">—</td><td id="ruleAP">—</td><td id="ruleAUC">—</td></tr>
-        <tr><td>Logistic Regression</td><td id="modelP50Table">—</td><td id="modelAP">—</td><td id="modelAUC">—</td></tr>
-      </tbody>
-    </table>
-    <div class="chart">
-      <img src="assets/precision_at_k.png" alt="Grouped out-of-fold precision at different review capacities for the rule baseline and Logistic Regression">
-      <p class="caption">Figure 1. Precision at review capacity K, computed from grouped out-of-fold predictions. The dashed reference is the proxy base rate.</p>
-    </div>
-    <div class="chart">
-      <img src="assets/volume_proxy_rates.png" alt="Short-window decline-proxy rate by first-half impression quartile">
-      <p class="caption">Figure 2. Observed short-window proxy rate by first-half impression quartile. This is a descriptive association, not evidence that impressions cause decline.</p>
-    </div>
-    <p id="resultInterpretation" class="callout">The final comparison will populate from the committed result receipt. No model-performance claim is made until the notebook outputs have been executed and saved.</p>
-  </section>
-
-  <section id="limitations">
-    <div class="kicker">05 · Limitations & honest framing</div>
-    <h2>What this study cannot establish</h2>
-    <ul id="limitationsList">
-      <li>One March 2026 development month only; no later-month temporal holdout.</li>
-      <li>The proxy is a short-window change in impressions, not a refresh outcome.</li>
-      <li>The cohort requires GSC observations in both halves and may have coverage selection.</li>
-      <li>Client-grouped validation tests transfer to unseen client groups, not future time.</li>
-      <li>No client/content identifiers or private query information are published.</li>
-    </ul>
-    <p>This is an observational ranking study. It does not prove why a page moved, predict Google's ranking algorithm, or show that refreshing a page will increase traffic. A future-month holdout and a controlled or carefully matched refresh evaluation would be needed to make stronger claims.</p>
-  </section>
-
-  <section id="recommendations">
-    <div class="kicker">06 · Ranked recommendations</div>
-    <h2>A review queue, not an autopilot</h2>
-    <p>The table below uses anonymous rank labels and aggregate first-half metrics. It deliberately omits client and content hashes, page URLs, domains, and private queries. Each recommendation must be checked by an editor before action.</p>
-    <table id="recommendationTable">
-      <thead><tr><th>Rank</th><th>Impressions</th><th>Avg. position</th><th>CTR</th><th>Score</th><th>Action</th></tr></thead>
-      <tbody><tr><td colspan="6">Waiting for executed ML-10 recommendations.</td></tr></tbody>
-    </table>
-    <p id="reasonCode" class="small">Reason code and action will load from the executed result receipt.</p>
-    <div class="callout"><strong>Human review checklist:</strong> confirm query intent, current page quality, seasonal patterns, SERP features, device mix, previous edits, and business relevance. Do not automatically rewrite, merge, prune, delete, or publish pages from this score.</div>
-  </section>
-
-  <section id="repro">
-    <div class="kicker">07 · Reproducibility</div>
-    <h2>Rerun the evidence</h2>
-    <p>All weekly assignment notebooks and the capstone notebook are in the public repository. Use a Hugging Face READ token through Colab Secrets named <code>HF_TOKEN</code>; never put credentials in code or Git history.</p>
-    <ul>
-      <li><a href="https://github.com/Mathilesh-E/flyrank-ml-internship">Repository</a></li>
-      <li><a href="https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/capstone-rebuild/work/notebooks/w03_data_contract.ipynb">ML-04 · Data contract</a></li>
-      <li><a href="https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/capstone-rebuild/work/notebooks/w04_baseline_score.ipynb">ML-07 · Baseline score</a></li>
-      <li><a href="https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/capstone-rebuild/work/notebooks/w05_model.ipynb">ML-08 · Model comparison</a></li>
-      <li><a href="https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/capstone-rebuild/work/notebooks/w06_validation_audit.ipynb">ML-09 · Validation audit</a></li>
-      <li><a href="https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/capstone-rebuild/work/notebooks/w07_action_playbook.ipynb">ML-10 · Action playbook</a></li>
-      <li><a href="https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/capstone-rebuild/work/notebooks/capstone.ipynb">Capstone notebook</a></li>
-    </ul>
-    <p>Random seed: 42. The grouped out-of-fold scores and public-safe metric receipt are generated by ML-10. The local ranked CSV is gitignored and is not part of this public page.</p>
-  </section>
-
-  <section id="acknowledgments">
-    <div class="kicker">08 · Acknowledgments & data credit</div>
-    <h2>Data source</h2>
-    <p>Built on the <a href="https://flyrank.ai" rel="noopener noreferrer">FlyRank ML Internship dataset</a>. Thanks to FlyRank for providing a pseudonymized search-performance warehouse for applied research and learning.</p>
-  </section>
-</main>
-<footer><div>Applied Search Intelligence · Lane 2 · Mathilesh E · 2026<br>Decision support only. No causal refresh-impact or Google-ranking-algorithm claim is made.</div></footer>
-
-<script>
-(async function(){
-  const status=document.getElementById("loadingStatus");
-  const pct=x=>Number.isFinite(Number(x))?(100*Number(x)).toFixed(1)+"%":"—";
-  const dec=x=>Number.isFinite(Number(x))?Number(x).toFixed(3):"—";
-  const num=x=>Number(x).toLocaleString("en-US");
-  try{
-    const response=await fetch("assets/capstone_results.json",{cache:"no-store"});
-    if(!response.ok) throw new Error("Result receipt not found");
-    const d=await response.json();
-    document.getElementById("nPairs").textContent=num(d.n_page_client_pairs);
-    document.getElementById("baseRate").textContent=pct(d.base_rate);
-    document.getElementById("ruleP50").textContent=pct(d.rule_precision_at_50);
-    document.getElementById("modelP50").textContent=pct(d.model_precision_at_50);
-    document.getElementById("selectedRanker").textContent=
-      d.selected_ranker==="logistic_model_grouped_oof"?"Model":"Rule baseline";
-    document.getElementById("ruleP50Table").textContent=pct(d.rule_precision_at_50);
-    document.getElementById("modelP50Table").textContent=pct(d.model_precision_at_50);
-    document.getElementById("ruleAP").textContent=dec(d.rule_average_precision);
-    document.getElementById("modelAP").textContent=dec(d.model_average_precision);
-    document.getElementById("ruleAUC").textContent=dec(d.rule_roc_auc);
-    document.getElementById("modelAUC").textContent=dec(d.model_roc_auc);
-    const modelSelected=d.selected_ranker==="logistic_model_grouped_oof";
-    const selected=modelSelected?"Logistic Regression":"the transparent rule baseline";
-    const selectedP50=modelSelected?d.model_precision_at_50:d.rule_precision_at_50;
-    document.getElementById("resultInterpretation").textContent=
-      "Selected ranker: "+selected+". The model is retained only if it beats the rule on both grouped out-of-fold Precision@50 and average precision. Proxy base rate: "+pct(d.base_rate)+".";
-    document.getElementById("abstractText").textContent=
-      "This study asks whether first-half search signals can rank page-client pairs for human review when second-half daily-average impressions fall below a defined threshold. It uses the March 2026 FlyRank warehouse partition and five Google Search Console features observed from 1–15 March. A transparent rule and class-weighted Logistic Regression are compared using five-fold client-grouped out-of-fold validation. The selected ranker is "+selected+", with Precision@50 of "+pct(Math.max(d.rule_precision_at_50,d.model_precision_at_50))+" against a "+pct(d.base_rate)+" proxy base rate. The resulting list is a decision-support queue for human review, not a prediction of refresh impact or Google's ranking algorithm.";
-    if(Array.isArray(d.limitations)){
-      const ul=document.getElementById("limitationsList");ul.innerHTML="";
-      d.limitations.forEach(x=>{const li=document.createElement("li");li.textContent=x;ul.appendChild(li)});
-    }
-    if(Array.isArray(d.top10_public)){
-      const body=document.querySelector("#recommendationTable tbody");body.innerHTML="";
-      d.top10_public.forEach(r=>{
-        const tr=document.createElement("tr");
-        [r.rank,num(r.impressions),r.position!==null && r.position!==undefined && Number.isFinite(Number(r.position))?Number(r.position).toFixed(1):"—",
-         r.ctr!==null && r.ctr!==undefined && Number.isFinite(Number(r.ctr))?Number(r.ctr).toFixed(3)+"%":"—",dec(r.rank_score),r.action]
-         .forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});
-        body.appendChild(tr);
-      });
-    }
-    document.getElementById("reasonCode").textContent="Reason code: "+d.reason_code+" · Action: "+d.action;
-    status.style.display="none";
-  }catch(error){
-    status.textContent="Results are not yet published. Run ML-10 in Colab, inspect the notebook output, then commit the public-safe result receipt and chart files. Metrics remain blank until verified outputs exist.";
-  }
-})();
-</script>
-</body>
-</html>
+body{font:16px/1.7 system-ui,sans-serif;max-width:900px;margin:40px auto;padding:24px;color:#1c2938;background:#f7f8fa}
+main{background:#fff;padding:36px;border:1px solid #dce2e8;border-radius:12px}
+h1,h2{line-height:1.2}h1{font-size:2.5rem}h2{margin-top:2rem;border-bottom:1px solid #dce2e8;padding-bottom:8px}
+.muted{color:#586779}.pending{background:#fff4dc;border:1px solid #edd39c;padding:14px;border-radius:8px}
+a{color:#2457a7}li{margin:8px 0}code{background:#eef1f5;padding:2px 5px;border-radius:4px}
+</style></head><body><main>
+<p class="muted">FLYRANK ML INTERNSHIP · SEARCH INTELLIGENCE · LANE 2</p>
+<h1>Prioritizing pages for search-performance review</h1>
+<p class="muted">A reproducible, leakage-aware ranking study using first-half search signals and a short-window impressions-decline proxy.</p>
+<div class="pending"><strong>Awaiting verified results.</strong> Run the Capstone notebook with authorized FlyRank dataset access. The notebook generates the aggregate metrics, figures and final paper from the executed data. No metrics are fabricated or hard-coded here.</div>
+<h2>Research question</h2>
+<p>Can first-half Google Search Console impressions, clicks, average position, CTR and observation coverage rank page-client pairs for human review of a subsequent short-window impressions-decline proxy?</p>
+<h2>Data and time boundary</h2>
+<p>Dataset: <code>FlyRank/internship-warehouse</code>, table <code>fact_content_daily_performance</code>, March 2026 partition. Features use 1–15 March; the proxy label uses 16–31 March. Eligible rows require GSC observations in both windows.</p>
+<h2>Method</h2>
+<p>A transparent position-band CTR rule is compared with class-weighted Logistic Regression. The primary evaluation is a client-grouped holdout. IDs are grouping keys only, never model features. Future-window fields and the proxy label are excluded from the feature matrix.</p>
+<h2>Results</h2>
+<p>Metrics, cohort summaries and charts will be inserted after the Capstone notebook executes successfully and its aggregate-only outputs are committed.</p>
+<h2>Limitations</h2>
+<ul><li>The target is a retrospective short-window proxy, not a durable decline or refresh outcome.</li><li>The cohort is selected by GSC availability in both halves of one month.</li><li>A grouped holdout is not an out-of-month temporal holdout.</li><li>Predictive association does not prove a content refresh causes recovery or establish Google's ranking algorithm.</li></ul>
+<h2>Action playbook</h2>
+<p>Scores are intended to prioritize human review only. Editors must check query intent, content quality, SERP context, seasonality, measurement coverage and business relevance before taking action.</p>
+<h2>Reproducibility</h2>
+<p><a href="https://github.com/Mathilesh-E/flyrank-ml-internship/tree/capstone-rebuild">Project repository</a> · <a href="https://colab.research.google.com/github/Mathilesh-E/flyrank-ml-internship/blob/capstone-rebuild/work/notebooks/capstone.ipynb">Open Capstone in Colab</a>.</p>
+<h2>Acknowledgments and data credit</h2>
+<p>Built on the <a href="https://flyrank.ai">FlyRank ML Internship dataset</a>.</p>
+</main></body></html>
