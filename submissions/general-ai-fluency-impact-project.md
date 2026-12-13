@@ -43,7 +43,7 @@ This is the next real project I intend to turn into a portfolio case study. The 
 **Reminder time:** 7:00 PM IST (Asia/Kolkata)  
 **Reminder task:** Add the Smart Data Analyst case study to the existing portfolio using the three-beat structure above. Gather screenshots and verified links, publish the entry, and test it.
 
-This date is the planned follow-up checkpoint. The actual reminder is managed separately; this document records the reminder details for the submission.
+The reminder has been successfully created as an active ChatGPT scheduled task for **21 December 2026 at 7:00 PM IST**. Its instruction is to add the Smart Data Analyst case study using the three-beat structure, gather genuine evidence, publish it, and verify the public page. The active reminder card is also shown with this submission in the chat.
 
 ## 5. Preserve the Claude Project context
 
@@ -57,7 +57,7 @@ For the next case, I will provide the project-specific facts, evidence, and link
 - [x] A specific next piece of work is named: Smart Data Analyst.
 - [x] A dated reminder checkpoint is documented above.
 - [x] The plan explicitly preserves the existing Claude Project context.
-- [ ] Attach/retain the reminder confirmation as evidence after the reminder is successfully created.
+- [x] Reminder successfully created and active for 21 December 2026, 7:00 PM IST.
 - [ ] Publish the Smart Data Analyst case study after verifying the project evidence.
 
 ---
