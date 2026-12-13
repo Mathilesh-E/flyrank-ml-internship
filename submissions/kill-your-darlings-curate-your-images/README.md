@@ -15,11 +15,11 @@ This is an evidence-led data/ML portfolio. Images should help a reviewer underst
 
 | Keeper | Portfolio placement | Why it belongs | Source |
 |---|---|---|---|
-| Top feature importance | Case Study → Model approach | Genuine model output showing relative feature importance. It is model-specific, not causal evidence. | [top_feature_importance.svg](../../../outputs/charts/top_feature_importance.svg) |
-| Top reason codes | Case Study → Explainability | Shows the reason codes attached to ranked review candidates. | [top_reason_codes.svg](../../../outputs/charts/top_reason_codes.svg) |
-| Action mix | Case Study → Review queue | Shows the distribution of suggested human-review actions. | [action_mix.svg](../../../outputs/charts/action_mix.svg) |
-| Confidence mix | Case Study → Review queue | Shows confidence bands. These must not be described as certainty or guaranteed correctness. | [confidence_mix.svg](../../../outputs/charts/confidence_mix.svg) |
-| Trend distribution | Case Study → Data overview | Shows the distribution of trend categories in the scored sample. | [trend_distribution.svg](../../../outputs/charts/trend_distribution.svg) |
+| Top feature importance | Case Study → Model approach | Genuine model output showing relative feature importance. It is model-specific, not causal evidence. | [top_feature_importance.svg](../../outputs/charts/top_feature_importance.svg) |
+| Top reason codes | Case Study → Explainability | Shows the reason codes attached to ranked review candidates. | [top_reason_codes.svg](../../outputs/charts/top_reason_codes.svg) |
+| Action mix | Case Study → Review queue | Shows the distribution of suggested human-review actions. | [action_mix.svg](../../outputs/charts/action_mix.svg) |
+| Confidence mix | Case Study → Review queue | Shows confidence bands. These must not be described as certainty or guaranteed correctness. | [confidence_mix.svg](../../outputs/charts/confidence_mix.svg) |
+| Trend distribution | Case Study → Data overview | Shows the distribution of trend categories in the scored sample. | [trend_distribution.svg](../../outputs/charts/trend_distribution.svg) |
 
 These SVGs are genuine outputs already present in the repository’s `outputs/charts/` directory. Preserve the original data, labels and legends. Crop only excess whitespace and check legibility at mobile width.
 
@@ -61,7 +61,7 @@ Use the identity kit consistently: Inter; Deep Slate `#172B3A`; Ink `#263238`; W
 
 ## Accuracy note
 
-The model report describes a bundled anonymized starter sample of 30,000 rows. Its reported Random Forest Precision@50 is 0.740 versus 0.240 for baseline rules. These are sample results, not live client impact or causal proof. The ranked queue is a reviewer aid, not an automatic publishing decision. Captions must preserve this context. See [model_report.md](../../../outputs/model_report.md).
+The model report describes a bundled anonymized starter sample of 30,000 rows. Its reported Random Forest Precision@50 is 0.740 versus 0.240 for baseline rules. These are sample results, not live client impact or causal proof. The ranked queue is a reviewer aid, not an automatic publishing decision. Captions must preserve this context. See [model_report.md](../../outputs/model_report.md).
 
 ## Final checks
 
