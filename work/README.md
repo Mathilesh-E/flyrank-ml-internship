@@ -32,8 +32,12 @@ work/
 
 ## Capstone
 
-Copy `capstone_report_template.md` to `capstone_report.md` and fill it in as you go — it
-mirrors the eight axes your work is graded on, so writing it early keeps you honest.
+Use the existing `work/notebooks/capstone.ipynb` as the reproducible companion and
+`docs/index.html` as the deployed research paper. The existing
+`work/capstone_report_template.md` is a reference checklist; a duplicate
+`capstone_report.md` is not required. When ML-10 is executed, commit the public-safe
+`docs/assets/capstone_results.json` and chart images. Keep the local ranked CSV out of Git.
+The deployed URL belongs only in `submission/paper_url.txt` (exactly one line).
 
 ## Your assignment index
 
