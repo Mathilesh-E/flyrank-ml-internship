@@ -65,7 +65,7 @@ table{width:100%;border-collapse:collapse;margin:18px 0;font-variant-numeric:tab
 <tr><td>ROC-AUC</td><td class="num">—</td><td class="num">0.508</td><td class="num winner">0.617</td></tr>
 </tbody></table>
 <figure><img src="assets/precision_at_k.svg" alt="Bar chart comparing Precision at 50 for random reference, CTR rule and Logistic Regression"><figcaption>Figure 1. Precision@50 from five-fold client-grouped out-of-fold predictions. The rule identifies more proxy-positive pairs in the top 50 for this evaluation.</figcaption></figure>
-<figure><img src="assets/volume_proxy_rates.svg" alt="Proxy prevalence by first-half impression-volume quartile"><figcaption>Figure 2. Proxy-positive rates by first-half impression-volume quartile, aggregated across the eligible cohort.</figcaption></figure>
+
 <div class="callout"><strong>Selection decision.</strong> The rule is selected for the top-50 operational review queue because it wins Precision@50, the explicit shortlist objective. Logistic Regression remains a useful secondary ranking signal because its average precision and ROC-AUC are higher. The model does not dominate the rule on every metric.</div>
 
 <h2>5. Limitations and honest framing</h2>
@@ -80,7 +80,7 @@ table{width:100%;border-collapse:collapse;margin:18px 0;font-variant-numeric:tab
 <p>Accordingly, results are <strong>observed retrospective evidence</strong> and are suitable for <strong>decision support</strong> and prioritization of human review. They are not causal claims or guaranteed future predictions.</p>
 
 <h2>6. Ranked recommendations and action playbook</h2>
-<p>The executed private queue contains <strong>23,247 candidates</strong>. Its row-level records and hashed identifiers remain local and are not published. The public-facing playbook is:</p>
+<p>The executed private review queue contains <strong>23,247 candidates</strong> under the action eligibility rules. Its row-level records and hashed identifiers remain local and are not published. The public-facing playbook is:</p>
 <div class="step"><strong>Priority 1 — High-visibility, striking-distance review</strong>Review pages with substantial first-half impressions and average positions 4–20 where CTR is below the training-reference CTR for the same position band. Reason code: <code>high_visibility_striking_distance_review</code>.</div>
 <div class="step"><strong>Priority 2 — Validate the measurement before editing</strong>Check observed-day coverage, impression and click denominators, query mix, device mix and reporting consistency. Do not interpret a CTR gap when coverage is inadequate.</div>
 <div class="step"><strong>Priority 3 — Diagnose the page and search result</strong>Review query intent match, title and meta-description clarity, content freshness, competing results and SERP layout. Choose an editorial action only after this diagnosis.</div>
