@@ -29,53 +29,30 @@ def outdir():
 def assets():
     p=root()/"docs"/"assets"; p.mkdir(parents=True,exist_ok=True); return p
 
-def _normalise_hf_token(value):
-    """Return a usable token string, or None for unsupported/empty secret wrappers."""
-    if isinstance(value, str):
-        value = value.strip()
-        return value or None
-    if isinstance(value, dict):
-        # Some notebook secret managers wrap values. Inspect only known token keys;
-        # never stringify or print the complete object.
-        for key in ("token", "value", "secret", "HF_TOKEN", "access_token"):
-            candidate = value.get(key)
-            if isinstance(candidate, str) and candidate.strip():
-                return candidate.strip()
-        return None
-    # Some Colab secret wrappers expose a .value property, but that property
-    # can itself raise (including TypeError) when the secret is unavailable or
-    # the wrapper is not a plain-text secret. Treat that as unsupported and let
-    # connect() fall back to the hidden prompt.
-    try:
-        candidate = getattr(value, "value", None)
-    except Exception:
-        candidate = None
-    if isinstance(candidate, str) and candidate.strip():
-        return candidate.strip()
-    return None
-
 def connect():
-    # A malformed environment/Colab secret must not prevent the hidden manual
-    # fallback. The token is never logged, displayed, or stored in this repo.
-    token = _normalise_hf_token(os.environ.get("HF_TOKEN"))
-    if not token:
-        try:
-            from google.colab import userdata
-            token = _normalise_hf_token(userdata.get("HF_TOKEN"))
-        except Exception:
-            token = None
-    if not token:
-        token = _normalise_hf_token(getpass("Paste your Hugging Face READ token (input hidden): "))
-    if not token:
-        raise RuntimeError("Add HF_TOKEN as a plain-text Colab Secret with notebook access enabled.")
-    c = duckdb.connect()
-    c.execute("INSTALL httpfs")
-    c.execute("LOAD httpfs")
-    escaped = token.replace("'", "''")
-    c.execute("CREATE OR REPLACE SECRET hf (TYPE huggingface, TOKEN '" + escaped + "')")
-    del escaped
-    del token
-    return c
+    """Create a DuckDB connection using a hidden Hugging Face READ-token prompt."""
+    token = getpass("Enter your Hugging Face READ token: ")
+    if not isinstance(token, str) or not token.strip():
+        raise RuntimeError("A non-empty Hugging Face READ token is required.")
+
+    token = token.strip()
+    conn = duckdb.connect()
+    try:
+        conn.execute("INSTALL httpfs")
+        conn.execute("LOAD httpfs")
+        escaped_token = token.replace("'", "''")
+        conn.execute(
+            "CREATE OR REPLACE SECRET hf "
+            "(TYPE huggingface, TOKEN '" + escaped_token + "')"
+        )
+        return conn
+    except Exception:
+        conn.close()
+        raise
+    finally:
+        del token
+        if "escaped_token" in locals():
+            del escaped_token
 
 def load_frame():
     c=connect()
