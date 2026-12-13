@@ -51,6 +51,24 @@ class PipelineRegressionTests(unittest.TestCase):
     def test_precision_at_k(self):
         self.assertAlmostEqual(fp.p_at_k([1,0,1,0],[.9,.8,.7,.1],2),.5)
 
+
+    def test_five_fold_grouped_oof_covers_rows_without_overlap(self):
+        df=self.sample()
+        result=fp.evaluate_grouped_oof(df,n_splits=5)
+        self.assertEqual(result["metrics"]["folds"],5)
+        self.assertEqual(result["metrics"]["client_overlap"],0)
+        self.assertTrue(np.isfinite(result["model_scores"]).all())
+        self.assertTrue(np.isfinite(result["rule_scores"]).all())
+        self.assertEqual(len(result["model_scores"]),len(df))
+
+    def test_winner_queue_keeps_private_ids_but_marks_ranker(self):
+        df=self.sample()
+        result=fp.evaluate_grouped_oof(df,n_splits=5)
+        q=fp.ranked_queue(df,result)
+        self.assertIn("client_hash_id",q.columns)
+        self.assertIn("selected_ranker",q.columns)
+        self.assertTrue(q["rank"].is_monotonic_increasing)
+
     def test_grouped_evaluation_has_no_client_overlap(self):
         result=fp.evaluate(self.sample(),grouped=True)
         self.assertEqual(result["metrics"]["client_overlap"],0)
