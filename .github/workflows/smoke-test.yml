@@ -45,8 +45,9 @@ jobs:
           if git ls-files | grep -E '\.(parquet|zip|tar|tar\.gz|feather)$'; then
             echo "::error::Committed a dataset archive. Datasets must not be committed."; exit 1
           fi
-          # Only one CSV is allowed under data/: the anonymized starter slice.
-          bad=$(git ls-files '*.csv' | grep -v -E '^(data/raw/content_refresh_anonymized\.csv|outputs/refresh_queue_sample\.csv)$' || true)
+          # Allow the anonymized starter slice, the bundled queue example, and the
+          # Week-3 image manifest (metadata only; not a dataset export).
+          bad=$(git ls-files '*.csv' | grep -v -E '^(data/raw/content_refresh_anonymized\.csv|outputs/refresh_queue_sample\.csv|submissions/kill-your-darlings-curate-your-images/image-manifest\.csv)$' || true)
           if [ -n "$bad" ]; then
             echo "::error::Unexpected data file(s) committed:"; echo "$bad"; exit 1
           fi
